@@ -4,9 +4,9 @@ ThisBuild / tlBaseVersion := "0.5"
 ThisBuild / tlCiReleaseBranches := Seq("main")
 
 lazy val setupNode = WorkflowStep.Use(
-  UseRef.Public("actions", "setup-node", "v3"),
+  UseRef.Public("actions", "setup-node", "v7"),
   name = Some("Use Node.js"),
-  params = Map("node-version" -> "20", "cache" -> "npm")
+  params = Map("node-version" -> "26", "cache" -> "npm")
 )
 
 // https://stackoverflow.com/a/55610612
@@ -19,12 +19,9 @@ ThisBuild / tlCiMimaBinaryIssueCheck := false
 ThisBuild / tlCiDocCheck := false
 ThisBuild / tlCiScalafmtCheck := false
 ThisBuild / tlCiHeaderCheck := false
-ThisBuild / githubWorkflowJavaVersions := Seq(JavaSpec.temurin("21"))
+ThisBuild / githubWorkflowJavaVersions := Seq(JavaSpec.temurin("25"))
 ThisBuild / githubWorkflowBuildPreamble ++= Seq(setupNode, npmInstall)
 ThisBuild / githubWorkflowPublishPreamble ++= Seq(setupNode, npmInstall)
-
-ThisBuild / scalaVersion := "3.9.0"
-ThisBuild / crossScalaVersions := Seq("3.9.0")
 
 Global / onChangedBuildSource := ReloadOnSourceChanges
 
